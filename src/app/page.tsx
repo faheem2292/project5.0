@@ -1,103 +1,115 @@
-import Image from "next/image";
+"use client";
+import React from "react";
 
-export default function Home() {
+const HomePage = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen flex flex-col">
+      {/* Top Offer Bar */}
+      <div className="bg-[#0b9b8a] text-white text-center py-2 text-sm">
+        🎉 Free Shipping on Orders Over $50 🎉
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+      {/* Navbar */}
+      <header className="bg-[#031c21] border-b border-gray-700">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          {/* Logo */}
+          <h1 className="text-2xl font-bold text-[#315098]">MegaMart</h1>
+
+          {/* Search */}
+          <div className="hidden md:flex flex-1 mx-6 ">
+            <input
+              type="text"
+              placeholder="Search products..."
+              className="w-full border border-gray-600 bg-gray-800 text-gray-200 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <button className="bg-[#0b9b8a] text-white px-4 py-2 rounded-r-lg hover:bg-[#0a8a7a] transition-colors">
+              🔍
+            </button>
+          </div>
+
+          {/* Cart */}
+          <button className="flex items-center gap-2 px-4 py-2 bg-[#0b9b8a] text-white rounded-lg hover:bg-[#0a8a7a] transition-colors">
+            🛒
+            <span>Cart (0)</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section
+        className="bg-cover bg-center text-center py-20"
+        style={{ backgroundImage: "url('https://via.placeholder.com/1200x400')" }}
+      >
+        <h2 className="text-4xl font-bold text-white drop-shadow-md mb-4">
+          End of Season Sale
+        </h2>
+        <p className="text-lg text-white mb-6">Up to 50% Off on Selected Items</p>
+        <button className="px-6 py-3 bg-[#374a75] text-white rounded-lg hover:bg-blue-700">
+          Shop Now
+        </button>
+      </section>
+
+      {/* Categories Section */}
+      <section className="container mx-auto px-6 py-12">
+        <h3 className="text-2xl font-semibold mb-8 text-center">Shop by Category</h3>
+        <div className="grid gap-6 grid-cols-2 md:grid-cols-4">
+          <div className="bg-[#052e35] p-6 shadow-md rounded-lg text-center text-[30px] font-bold hover:bg-[#063a44] cursor-pointer transition-colors">
+           <h4 className="font-semibold">Clothing</h4>
+          </div>
+          <div className="bg-[#052e35] p-6 shadow-md rounded-lg text-center text-[30px] font-bold hover:bg-[#063a44] cursor-pointer transition-colors">
+            
+            <h4 className="font-semibold">Electronics</h4>
+          </div>
+          <div className="bg-[#052e35] p-6 shadow-md rounded-lg text-center text-[30px] font-bold hover:bg-[#063a44] cursor-pointer transition-colors">
+           
+            <h4 className="font-semibold">Home</h4>
+          </div>
+          <div className="bg-[#052e35] p-6 shadow-md rounded-lg text-center text-[30px] font-bold hover:bg-[#063a44] cursor-pointer transition-colors">
+            
+            <h4 className="font-semibold">Beauty</h4>
+          </div>
+        </div>
+      </section>
+
+      {/* Products Grid */}
+      <main className="flex-1 container mx-auto px-6 py-12">
+        <h3 className="text-2xl font-semibold mb-8 text-center">Popular Products</h3>
+        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {/* Product Card */}
+          {[
+            <>
+              <img src="Gemini_Generated_Image_4dzl44dzl44dzl44.png" alt="smartphone" />
+            </>,
+            <>
+              <img src="Gemini_Generated_Image_d69yu4d69yu4d69y.png" alt="Headphones" />
+            </>,
+            <>
+              <img src="Gemini_Generated_Image_kzw54lkzw54lkzw5.png" alt="Backpack" />
+            </>,
+            <>
+              <img src="Gemini_Generated_Image_n9h3ein9h3ein9h3.png" alt="Sneakers" />
+            </>
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="bg-[#052e35] rounded-lg shadow-md p-4 flex flex-col items-center hover:bg-[#063a44] transition-colors"
+            >
+              <h4 className="text-lg font-semibold mb-2">{item}</h4>
+              <p className="text-gray-400 mb-2">${(i + 1) * 49}.99</p>
+              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                Add to Cart
+              </button>
+            </div>
+          ))}
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-gray-200 text-center py-6">
+        <p>© 2025 MegaMart. All rights reserved.</p>
       </footer>
     </div>
   );
-}
+};
+
+export default HomePage;
